@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Arrived — SMART-MATE Kiosk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="39945ad6a9352eb9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F172A',
+        'on-background': '#F8FAFC',
+        'surface': '#111827',
+        'on-surface': '#F8FAFC',
+        'secondary-text': '#94A3B8',
+        'hairline': '#1E293B',
+        'success': '#16A34A',
+        'on-success': '#052E16',
+        'warning': '#D97706',
+        'on-warning': '#0F172A',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'qr-card': '#FFFFFF',
+        'on-qr-card': '#000000',
+        'otp': '#FBBF24',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-padding': '24px',
+      },
+      fontFamily: {
+        'display': ['"Reddit Mono"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'recipient': ['"Mona Sans"', 'sans-serif'],
+        'instruction': ['"Commissioner"', 'sans-serif'],
+        'metadata': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'footer': ['"Reddit Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'otp-display': ['48px', { lineHeight: '56px', letterSpacing: '6px', fontWeight: '700' }],
+        'otp-display-mobile': ['32px', { lineHeight: '40px', letterSpacing: '4px', fontWeight: '700' }],
+        'status-headline': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'recipient-name': ['26px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'instruction-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'metadata-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'footer-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Mona+Sans:wght@600;700&amp;family=Reddit+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <main class="min-h-screen w-full max-w-sm mx-auto p-xl flex flex-col items-center justify-between gap-lg">
+    <!-- Top Brand Wordmark & Arrival Status -->
+    <header class="w-full flex flex-col items-center gap-md text-center">
+      <span class="font-label text-label-sm text-secondary-text uppercase" data-design-text-token="label-sm">SMART-MATE</span>
+
+      <!-- COMPONENT: status-pill-default -->
+      <div role="status" aria-live="polite" data-component-id="status-pill-default" data-component-type="status-pill" data-component-variant="default" class="inline-flex items-center gap-sm bg-success text-on-success px-lg py-sm rounded-full">
+        <span class="material-symbols-outlined text-instruction-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">DELIVERY ARRIVED</span>
+      </div>
+
+      <!-- Recipient & Route Identity -->
+      <div class="flex flex-col items-center gap-xs">
+        <h1 class="font-recipient text-recipient-name text-on-background text-balance" data-design-text-token="recipient-name">For Alice</h1>
+        <p class="font-metadata text-metadata-md text-on-background" data-design-text-token="metadata-md">Reception → Room 102</p>
+        <p class="font-metadata text-metadata-md text-secondary-text tabular-nums" data-design-text-token="metadata-md">Route slot 2 · Delivery #A1B2</p>
+      </div>
+    </header>
+
+    <!-- Primary Verification Zone: QR Card & OTP -->
+    <section class="w-full flex flex-col items-center gap-lg" aria-label="Parcel verification">
+      <!-- COMPONENT: qr-card-default -->
+      <div data-component-id="qr-card-default" data-component-type="qr-card" data-component-variant="default" class="bg-qr-card text-on-qr-card p-xl rounded-lg inline-flex items-center justify-center" aria-label="QR code for delivery verification at 192.168.4.1/verify">
+        <svg viewBox="0 0 29 29" class="w-56 h-56" shape-rendering="crispEdges" role="img" aria-label="QR Code">
+          <!-- Top-left finder pattern -->
+          <path fill="currentColor" d="M0,0 h7 v7 h-7 z M1,1 v5 h5 v-5 z M2,2 h3 v3 h-3 z"></path>
+          <!-- Top-right finder pattern -->
+          <path fill="currentColor" d="M22,0 h7 v7 h-7 z M23,1 v5 h5 v-5 z M24,2 h3 v3 h-3 z"></path>
+          <!-- Bottom-left finder pattern -->
+          <path fill="currentColor" d="M0,22 h7 v7 h-7 z M1,23 v5 h5 v-5 z M2,24 h3 v3 h-3 z"></path>
+          <!-- Alignment pattern (20,20) -->
+          <path fill="currentColor" d="M20,20 h5 v5 h-5 z M21,21 v3 h3 v-3 z M22,22 h1 v1 h-1 z"></path>
+          <!-- Timing patterns -->
+          <path fill="currentColor" d="M8,6 h1 v1 h-1 z M10,6 h1 v1 h-1 z M12,6 h1 v1 h-1 z M14,6 h1 v1 h-1 z M16,6 h1 v1 h-1 z M18,6 h1 v1 h-1 z M20,6 h1 v1 h-1 z"></path>
+          <path fill="currentColor" d="M6,8 h1 v1 h-1 z M6,10 h1 v1 h-1 z M6,12 h1 v1 h-1 z M6,14 h1 v1 h-1 z M6,16 h1 v1 h-1 z M6,18 h1 v1 h-1 z M6,20 h1 v1 h-1 z"></path>
+          <!-- Format & data modules -->
+          <path fill="currentColor" d="
+            M8,0 h2 v1 h-2 z M12,0 h1 v2 h-1 z M15,0 h2 v1 h-2 z M19,0 h2 v2 h-2 z
+            M9,1 h1 v2 h-1 z M14,1 h1 v1 h-1 z M17,1 h2 v1 h-2 z
+            M8,2 h1 v1 h-1 z M11,2 h2 v2 h-2 z M15,2 h1 v2 h-1 z M18,2 h1 v1 h-1 z M20,2 h1 v1 h-1 z
+            M9,3 h2 v1 h-2 z M13,3 h2 v1 h-2 z M17,3 h2 v2 h-2 z
+            M8,4 h1 v1 h-1 z M10,4 h2 v1 h-2 z M14,4 h1 v2 h-1 z M16,4 h1 v1 h-1 z M19,4 h2 v1 h-2 z
+            M8,5 h2 v1 h-2 z M12,5 h2 v1 h-2 z M16,5 h2 v1 h-2 z M20,5 h1 v1 h-1 z
+            M0,8 h2 v1 h-2 z M3,8 h2 v2 h-2 z M8,8 h2 v1 h-2 z M11,8 h3 v1 h-3 z M15,8 h2 v2 h-2 z M19,8 h1 v1 h-1 z M22,8 h2 v1 h-2 z M25,8 h3 v1 h-3 z
+            M1,9 h1 v2 h-1 z M7,9 h1 v1 h-1 z M10,9 h2 v2 h-2 z M14,9 h1 v2 h-1 z M18,9 h2 v1 h-2 z M21,9 h1 v2 h-1 z M24,9 h1 v1 h-1 z M27,9 h2 v2 h-2 z
+            M0,10 h1 v1 h-1 z M2,10 h2 v1 h-2 z M5,10 h1 v1 h-1 z M8,10 h1 v2 h-1 z M12,10 h2 v1 h-2 z M16,10 h2 v1 h-2 z M20,10 h1 v1 h-1 z M23,10 h2 v2 h-2 z M26,10 h1 v1 h-1 z
+            M0,11 h2 v2 h-2 z M3,11 h1 v1 h-1 z M7,11 h1 v1 h-1 z M10,11 h1 v1 h-1 z M13,11 h3 v2 h-3 z M17,11 h2 v2 h-2 z M20,11 h2 v1 h-2 z M25,11 h2 v1 h-2 z
+            M2,12 h1 v2 h-1 z M4,12 h2 v1 h-2 z M8,12 h3 v1 h-3 z M12,12 h1 v1 h-1 z M19,12 h1 v2 h-1 z M22,12 h2 v1 h-2 z M27,12 h2 v1 h-2 z
+            M1,13 h1 v1 h-1 z M5,13 h1 v2 h-1 z M7,13 h2 v2 h-2 z M10,13 h2 v1 h-2 z M14,13 h2 v2 h-2 z M17,13 h1 v1 h-1 z M21,13 h2 v2 h-2 z M24,13 h2 v1 h-2 z M28,13 h1 v2 h-1 z
+            M0,14 h2 v1 h-2 z M3,14 h2 v1 h-2 z M9,14 h1 v2 h-1 z M11,14 h3 v1 h-3 z M16,14 h2 v1 h-2 z M20,14 h1 v1 h-1 z M23,14 h1 v2 h-1 z M26,14 h2 v1 h-2 z
+            M1,15 h2 v2 h-2 z M4,15 h1 v1 h-1 z M7,15 h2 v1 h-2 z M10,15 h1 v1 h-1 z M13,15 h2 v2 h-2 z M17,15 h3 v1 h-3 z M22,15 h1 v1 h-1 z M25,15 h2 v2 h-2 z
+            M0,16 h1 v2 h-1 z M3,16 h2 v1 h-2 z M8,16 h2 v2 h-2 z M11,16 h2 v1 h-2 z M15,16 h2 v2 h-2 z M19,16 h2 v1 h-2 z M24,16 h1 v1 h-1 z M27,16 h2 v1 h-2 z
+            M2,17 h1 v1 h-1 z M5,17 h1 v2 h-1 z M7,17 h1 v2 h-1 z M10,17 h2 v1 h-2 z M13,17 h1 v2 h-1 z M17,17 h2 v2 h-2 z M21,17 h3 v1 h-3 z M25,17 h1 v1 h-1 z M28,17 h1 v2 h-1 z
+            M0,18 h2 v1 h-2 z M3,18 h2 v2 h-2 z M8,18 h1 v1 h-1 z M11,18 h2 v2 h-2 z M15,18 h2 v1 h-2 z M20,18 h1 v1 h-1 z M23,18 h2 v1 h-2 z M26,18 h2 v2 h-2 z
+            M1,19 h2 v1 h-2 z M7,19 h2 v1 h-2 z M10,19 h1 v2 h-1 z M14,19 h2 v1 h-2 z M18,19 h2 v1 h-2 z M22,19 h1 v1 h-1 z M25,19 h1 v1 h-1 z
+            M0,20 h2 v1 h-2 z M4,20 h2 v1 h-2 z M8,20 h2 v1 h-2 z M12,20 h2 v2 h-2 z M15,20 h3 v1 h-3 z M19,20 h1 v1 h-1 z M26,20 h2 v1 h-2 z
+            M8,21 h1 v1 h-1 z M11,21 h1 v2 h-1 z M14,21 h1 v2 h-1 z M17,21 h2 v1 h-2 z M27,21 h2 v2 h-2 z
+            M8,22 h2 v2 h-2 z M12,22 h1 v1 h-1 z M16,22 h2 v2 h-2 z M19,22 h1 v1 h-1 z M25,22 h2 v1 h-2 z
+            M9,23 h2 v1 h-2 z M13,23 h2 v2 h-2 z M18,23 h1 v2 h-1 z M26,23 h1 v2 h-1 z M28,23 h1 v1 h-1 z
+            M8,24 h1 v2 h-1 z M10,24 h2 v1 h-2 z M15,24 h2 v1 h-2 z M19,24 h1 v1 h-1 z M27,24 h2 v1 h-2 z
+            M9,25 h1 v2 h-1 z M12,25 h2 v1 h-2 z M16,25 h2 v2 h-2 z M20,25 h2 v1 h-2 z M23,25 h2 v2 h-2 z M26,25 h2 v1 h-2 z
+            M8,26 h1 v1 h-1 z M11,26 h2 v2 h-2 z M14,26 h2 v1 h-2 z M18,26 h2 v2 h-2 z M21,26 h2 v1 h-2 z M25,26 h1 v2 h-1 z M28,26 h1 v2 h-1 z
+            M9,27 h2 v1 h-2 z M13,27 h1 v2 h-1 z M15,27 h2 v1 h-2 z M20,27 h1 v2 h-1 z M22,27 h2 v1 h-2 z M26,27 h2 v1 h-2 z
+            M8,28 h2 v1 h-2 z M11,28 h1 v1 h-1 z M16,28 h2 v1 h-2 z M19,28 h1 v1 h-1 z M23,28 h2 v1 h-2 z M27,28 h2 v1 h-2 z
+          "></path>
+        </svg>
+      </div>
+
+      <!-- COMPONENT: otp-block-default -->
+      <div data-component-id="otp-block-default" data-component-type="otp-block" data-component-variant="default" class="w-full max-w-xs bg-surface border border-hairline rounded-md px-xl py-md flex flex-col items-center gap-xs">
+        <span class="font-label text-label-sm text-secondary-text uppercase" data-design-text-token="label-sm">OR ENTER CODE</span>
+        <p class="font-display text-otp-display text-otp tabular-nums whitespace-nowrap" data-design-text-token="otp-display">482916</p>
+      </div>
+
+      <!-- COMPONENT: instruction-block-default -->
+      <div data-component-id="instruction-block-default" data-component-type="instruction-block" data-component-variant="default" class="flex flex-col items-center text-center gap-xs max-w-xs">
+        <p class="font-instruction text-instruction-lg text-on-background text-pretty" data-design-text-token="instruction-lg">
+          Scan the QR with your phone, or open 192.168.4.1/verify
+        </p>
+        <p class="font-metadata text-metadata-md text-secondary-text" data-design-text-token="metadata-md">
+          Code valid for 10 minutes
+        </p>
+      </div>
+    </section>
+
+    <!-- COMPONENT: footer-default -->
+    <footer data-component-id="footer-default" data-component-type="footer" data-component-variant="default" class="w-full border-t border-hairline pt-md flex items-center justify-center">
+      <span class="font-footer text-footer-sm text-secondary-text" data-design-text-token="footer-sm">SMART-MATE · 192.168.4.1</span>
+    </footer>
+  </main>
+
+
+</body></html>

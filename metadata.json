@@ -1,0 +1,6 @@
+{
+  "name": "SMART-MATE",
+  "description": "SMART-MATE delivery kiosk interface displaying arrival status, recipient route details, QR verification code, and one-time PIN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

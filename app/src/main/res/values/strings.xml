@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">SMART-MATE</string>
+    <string name="brand_wordmark">SMART-MATE</string>
+    <string name="status_delivery_complete">DELIVERY COMPLETE</string>
+    <string name="status_idle">IDLE</string>
+    <string name="status_arrived">ARRIVED</string>
+    <string name="status_in_progress">IN PROGRESS</string>
+    <string name="status_not_connected">ROVER NOT CONNECTED</string>
+    <string name="status_requires_login">ROVER REQUIRES LOGIN</string>
+    <string name="destination_with_room">%1$s · Room %2$s</string>
+    <string name="destination_combined">%1$s · %2$s</string>
+    <string name="route_slot_only">Route slot %1$d</string>
+    <string name="route_slot_delivery">Route slot %1$d · Delivery %2$s</string>
+    <string name="label_or_enter_code">OR ENTER CODE</string>
+    <string name="instruction_primary">Scan the QR with your phone, or open 192.168.4.1/verify</string>
+    <string name="message_code_unavailable">Code unavailable</string>
+    <string name="message_code_expired">Code expired</string>
+    <string name="message_too_many_attempts">Too many attempts</string>
+    <string name="message_rover_requires_login">Rover requires login</string>
+    <string name="message_delivery_complete">Parcel verified. Delivery complete.</string>
+    <string name="message_idle">Rover idle. Waiting for next delivery.</string>
+    <string name="message_in_progress">Rover in progress. QR code will appear on arrival.</string>
+    <string name="message_not_connected">Unable to reach rover at 192.168.4.1</string>
+    <string name="footer_text">SMART-MATE · 192.168.4.1</string>
+    <string name="cd_qr_code">QR code for delivery verification at 192.168.4.1/verify</string>
+    <string name="cd_status_icon">Delivery status indicator</string>
+</resources>

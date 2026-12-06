@@ -1,0 +1,1 @@
+make it app that fits You can hotlink images from the html
